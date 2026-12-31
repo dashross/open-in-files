@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Open in Files</title>
+<style>:root{color-scheme:light dark}body{font:17px -apple-system,system-ui,sans-serif;min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;margin:0 24px;text-align:center}
+a{background:#0a6cff;color:#fff;text-decoration:none;font-weight:600;padding:16px 28px;border-radius:14px}p{margin:0;max-width:34em;overflow-wrap:anywhere}</style></head>
+<body><p id="n">Nothing to open.</p><a id="a" hidden>Open in Files</a>
+<script>
+// The part of the address after # stays in the browser; it is never sent to this site.
+let p = "";
+try { p = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+if (p && !p.split("/").includes("..")) {
+  const a = document.getElementById("a");
+  a.href = "shareddocuments:///private/var/mobile/Library/Mobile%20Documents/com~apple~CloudDocs/" + p.split("/").map(encodeURIComponent).join("/");
+  document.getElementById("n").textContent = p.split("/").filter(Boolean).pop();
+  a.hidden = false;
+  location.href = a.href;
+}
+</script></body></html>
